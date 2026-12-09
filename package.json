@@ -1,0 +1,1 @@
+{"description":"ExitDoor — Solana long-tail exit-liquidity radar. Powered by CoinGecko API + Solana RPC.","engines":{"node":">=18"},"name":"exitdoor","private":true,"scripts":{"start":"node server.mjs","test":"node --test test/score.test.mjs"},"type":"module","version":"1.0.0"}

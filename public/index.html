@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExitDoor — Solana long-tail exit-liquidity radar</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">🚪 ExitDoor</div>
+  <p class="tag">Long-tail Solana tokens quote a price. ExitDoor measures whether you can actually <em>leave</em> at it.</p>
+  <div id="mode" class="mode">loading…</div>
+</header>
+
+<section class="lookup card">
+  <h2>Check any Solana mint</h2>
+  <form id="lookup-form">
+    <input id="mint" placeholder="Paste a Solana mint address…" autocomplete="off" spellcheck="false">
+    <button type="submit">Measure the exit</button>
+  </form>
+  <div class="chips">
+    <span>Try:</span>
+    <button data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+    <button data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+    <button data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtCnFoSYbKedZNsDvCN">JUP</button>
+    <button data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+  </div>
+  <div id="detail"></div>
+</section>
+
+<section class="card">
+  <h2>Live radar — trending &amp; new Solana pools, ranked by reserve</h2>
+  <p class="sub">Quick score uses pool facts only. Click a row for the full check (holders + authorities from Solana RPC).</p>
+  <div class="tablewrap"><table id="radar">
+    <thead><tr>
+      <th>Token</th><th>DEX</th><th>Price</th><th>FDV</th><th>Reserve</th>
+      <th>Exit ≤10% impact</th><th>Vol 24h</th><th>24h</th><th>Age</th><th>Score</th>
+    </tr></thead>
+    <tbody><tr><td colspan="10">Loading live pools…</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>How the score works</h2>
+  <ul class="how">
+    <li><b>Exit capacity</b> — from total pool reserve (CoinGecko Onchain): how many dollars can be sold within ~10/25/50% price impact, constant-product approximation.</li>
+    <li><b>Paper-valuation ratio</b> — exit capacity vs FDV. A $100M FDV with a $5K exit door is a trap, not a market.</li>
+    <li><b>Holder concentration</b> — top-10 share of supply from Solana RPC <code>getTokenLargestAccounts</code>.</li>
+    <li><b>Authority</b> — mint/freeze authority still live, read from the mint account on Solana RPC.</li>
+    <li><b>Wash check</b> — 24h volume as a multiple of reserve; extreme churn is flagged.</li>
+    <li><b>Pool age</b> — oldest pool creation time.</li>
+  </ul>
+  <p class="sub">Missing data is excluded and shown as “unknown”, never silently scored. Not financial advice; a risk lens, not a verdict.</p>
+</section>
+
+<footer>
+  Market &amp; DEX data <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Powered by CoinGecko API</a>
+  · On-chain facts via Solana JSON-RPC · Built for Superteam × CoinGecko Long Tail hackathon
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
