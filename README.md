@@ -2,6 +2,8 @@
 
 **Market & DEX data [Powered by CoinGecko API](https://www.coingecko.com/en/api)** · On-chain facts via Solana JSON-RPC
 
+**Live demo:** https://ahoyyuhuy.github.io/exitdoor/ (static build in `docs/`, CoinGecko public tier, no key embedded) · **Demo video:** https://github.com/ahoyyuhuy/exitdoor/releases/download/demo-v1/exitdoor-demo.mp4
+
 Built for the Superteam × CoinGecko **Long Tail** hackathon (Analytics, Data & Media track).
 
 Long-tail Solana tokens quote a price. ExitDoor measures whether you can actually
